@@ -1,3 +1,13 @@
-Welcome to the graduation-project wiki!
-2019년 졸업프로젝트 레포지토리 입니다.
+# DensePose를 활용한 2D영상 3D화
+Welcome to the graduation-project wiki!  
+2019년 졸업프로젝트 레포지토리 입니다.  
 Dev-note 를 작성하기 위해 만들어졌으며, 추후 소스코드를 관리할 예정입니다.
+
+## TODOs
+__2019.04.30__  
+- ~~infer_simple.py 시 발생 에러~~ : [PyYAML 버전 호환 문제](https://github.com/facebookresearch/DensePose/issues/216)로, `requirements.txt`를 수정해보았으나 빌드된 도커 파일에서 그대로였다.. 결국 컨테이너 안에서 언인스톨 하고 `pip install PyYAML==3.12`로 버젼을 맞춰줌.  
+- ~~ffmpeg~~ : `Dockerfile`을 수정하여 ffmpeg가 설치되어 있는 이미지를 빌드하였다.   
+
+__2019.05.01__  
+- video 처리 : [densepose-video](https://github.com/trrahul/densepose-video)의 코드를 사용, 마지막에 결과물 생성에 문제 발생.
+- 실시간 처리 : 위 코드와 별개로 실시간 처리해주는 코드를 만들어야 할 것 같음...
