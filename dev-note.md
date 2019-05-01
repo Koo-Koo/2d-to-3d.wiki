@@ -4,7 +4,12 @@ AWS 상에서 DensePose Docker image 생성하고 demo image를 가지고 infer�
 아직 docker 사용법이 미숙하여 조금 오래 걸렸지만 다음 커맨드를 따라하면 된다.  
 ### 도커 이미지 빌드 및 inference 준비
 먼저 aws 인스턴스에 접속한다. 그리고 densepose 도커파일이 있는 디렉토리(`$DENSEPOSE/docker`)에 간다.  
-그리고 DensePose [INSTALL.md](https://github.com/facebookresearch/DensePose/blob/master/INSTALL.md)에 기술되어 있는 대로 docker 이미지를 빌드한다.
+그리고 DensePose [INSTALL.md](https://github.com/facebookresearch/DensePose/blob/master/INSTALL.md)에 기술되어 있는 대로 docker 이미지를 빌드한다.  
+
+__2019.05.01 추가내용__  
+`pyyaml` 모듈 버전 때문에 infer할 때 에러 발생 => `requirements.txt`의 `pyyaml>=3.12`를 `pyyaml=3.12` 로 수정한 후 빌드하자.
+
+
 ```
 docker build -t densepose:c2-cuda9-cudnn7
 ``` 
