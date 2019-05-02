@@ -9,5 +9,8 @@ __2019.04.30__
 - ~~ffmpeg~~ : `Dockerfile`을 수정하여 ffmpeg가 설치되어 있는 이미지를 빌드하였다.   
 
 __2019.05.01__  
-- video 처리 : [densepose-video](https://github.com/trrahul/densepose-video)의 코드를 사용, 마지막에 결과물 생성에 문제 발생.
-- 실시간 처리 : 위 코드와 별개로 실시간 처리해주는 코드를 만들어야 할 것 같음...
+- ~~video 처리~~ : ~~[densepose-video](https://github.com/trrahul/densepose-video)의 코드를 사용, 마지막에 결과물 생성에 문제 발생.~~ 비디오를 프레임마다 처리 하고 infer 결과를 다시 합성하여 동영상을 생성해줌.
+- 실시간 처리 : 위 코드와 별개로 실시간 처리해주는 코드를 만들어야 할 것 같음...  
+
+__2019.05.02__  
+- UV 데이터 처리 : UV 데이터 기반 SMPL 모델 생성. pose information은 없기 때문에 다른 library 찾아봐야 할듯
