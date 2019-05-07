@@ -40,3 +40,26 @@ scp -i [pem key path] ubuntu@**.**.**.**:[source file path] [destination path]
 ```
 
 디렉토리를 통째로 복사하려면 `-r` 사용.
+
+## jupyter notebook을 사용해서 서버 접속
+### 인스턴스에 jupyter 설치
+python2에서는 jupyter지원이 안됨..! virtualenv를 사용해서 가상환경 설정 후, 주피터 노트북 설치, 서버에 접속해주어야 한다.  
+글로벌하게 설치되어 있는 python이 2.7일 경우   
+```virtualenv -p python3 [가상환경 이름]```
+으로 가상환경 세팅. 이후 가상환경에 접근   
+```
+source [path to virtualenv/bin/activate]
+```
+예를 들어, 가상환경 이름을 `.test`로 설정한 경우, `source .test/bin/activate`를 사용한다.  
+이 가상환경에서 jupyter를 설치 해준다.  
+```
+pip install jupyter
+```
+
+### 로컬에서 jupyter로 서버에 접속
+서버에서 jupyter를 사용해 노트북을 run 해주자.  
+```
+jupyter notebook --ip='0.0.0.0' --no-browser
+```
+이러면 로컬에서 브라우져를 사용해서 서버에 접속할 수 있다. aws console 홈페이지의 퍼블릭 ip 주소 값, 포트 번호는 8888로 주면 접속가능하다.
+
