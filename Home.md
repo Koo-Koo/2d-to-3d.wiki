@@ -16,5 +16,9 @@ __2019.05.02__
 - UV 데이터 처리 : UV 데이터 기반 SMPL 모델 생성. pose information은 없기 때문에 다른 library 찾아봐야 할듯  
 
 __2019.05.08__  
-- jupyter setting
-- hmr : jupyter환경 설정
+- ~~jupyter setting~~
+- ~~hmr~~ : jupyter환경 설정  
+
+__2019.05.14__  
+- virtualenv 설정: demo 시 에러 발생 해소하기
+- openpose 사용해 multi-person detection 하기
