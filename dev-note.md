@@ -84,3 +84,15 @@ __(여기까지 과정 후에 script로 짜둘 것)__
 scp -i [pem key 경로] ubuntu@**.**.**.**:~/work/infer_out/demo_im_INDS.png ~/다운로드
 
 ```
+## 2019/05/14 화
+오픈포즈가 원하는 결과물을 생성하지 못해서 다른 오픈소스 프로젝트들을 알아보던 중, [hmr](https://github.com/akanazawa/hmr)을 사용하면 원하는 결과를 얻을 수 있을 것 같아서 이를 위한 환경설정을 진행하고 demo파일을 돌려보기로 결정했다. 
+- 새로운 ec2 인스턴스 생성: Ubuntu 16.04, 인스턴스 유형 p2.xlarge를 사용, [이 포스트](https://medium.com/@dichen_5479/setup-tensorflow-gpu-with-aws-ec2-on-ubuntu-16-04-in-10-minutes-7ee64e47a66a)를 참고해 Cuda, cudnn, tensorflow까지 설치하였다.
+- __opendr 설치시 에러 해결__: [이 글](https://github.com/mattloper/opendr/issues/30)을 참고하여 해결. 
+```
+sudo apt-get install libosmesa6-dev
+pip install opendr
+``` 
+opendr설치가 에러없이 진행됨을 확인할 수 있다.
+### `demo.py`은 GUI로 결과물을 보여준다...!  
+서버는 headless 라서 GUI를 지원하지 않는다. 결과물이 어떤 식으로 렌더 되는지 추후 알아내야 할 것 같다.   
+혹은 [aws 서버에서 GUI 프로그램을 돌리는 방법](http://www.brianlinkletter.com/how-to-run-gui-applications-xfce-on-an-amazon-aws-cloud-server-instance/)를 보고 연구해봐야 할 것이다.
