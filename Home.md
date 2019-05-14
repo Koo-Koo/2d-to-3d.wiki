@@ -13,12 +13,15 @@ __2019.05.01__
 - ~~실시간 처리~~ : 위 코드와 별개로 실시간 처리해주는 코드를 만들어야 할 것 같음...  
 
 __2019.05.02__  
-- UV 데이터 처리 : UV 데이터 기반 SMPL 모델 생성. pose information은 없기 때문에 다른 library 찾아봐야 할듯  
+- ~~UV 데이터 처리 : UV 데이터 기반 SMPL 모델 생성. pose information은 없기 때문에 다른 library 찾아봐야 할듯~~ 엎음^^  
 
 __2019.05.08__  
 - ~~jupyter setting~~
 - ~~hmr~~ : jupyter환경 설정  
 
 __2019.05.14__  
-- virtualenv 설정: demo 시 에러 발생 해소하기
-- openpose 사용해 multi-person detection 하기
+- ~~virtualenv 설정: demo 시 에러 발생 해소하기~~ 해결 완료
+- openpose 사용해 multi-person detection 하기  
+__2019.05.15__
+- _tkinter, python-tk 패키지 설치
+- aws 서버 gui로 접근.
