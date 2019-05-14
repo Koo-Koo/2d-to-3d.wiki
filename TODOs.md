@@ -21,7 +21,7 @@ __2019.05.08__
 
 __2019.05.14__  
 - ~~virtualenv 설정: demo 시 에러 발생 해소하기~~ 해결 완료
-- openpose 사용해 multi-person detection 하기  
+
 __2019.05.15__
 - _tkinter, python-tk 패키지 설치
 - aws 서버 gui로 접근.
