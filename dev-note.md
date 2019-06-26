@@ -1,4 +1,33 @@
 # 개발 일지
+## 2019/06/26 수
+hmr을 활용하여 google colab에서 동영상을 bvh 로 전환하는 [프로젝트](https://github.com/Dene33/video_to_bvh)를 참고.
+openpose에서 keypoints(*.json)을 받아와 hmr의 `src/util/openpose.py`를 사용, bounding box를 계산하여 estimation을 진행.
+여기서 한개의 keypoint를 받아오는 것이 아니라 __여러 사람의 keypoints를 받아오게끔 하고 그에따라 csv 파일을 생성, 이를 통합해 estimated animation을 만들어 주면 될 것 같다!__
+
+homography 계산도 `demo.py` 파일에서 처리해주면 끝,,  
+
+수정해야 할 파일들
+- `src/util/openpose.py`: 현재 가장 추정값이 높은 사람 하나만 뽑아오게 되어 있는데 여러 사람을 불러오게 수정해야함. 
+- `demo.py`: 사람마다 csv파일 처리해주기
+- `csv_to_bvh.py`: 여러명을 어떻게 bvh 파일로 만들어 줄 것인지?? (사람당 한 bvh 파일이 제일 적당할 듯 싶다.)
+
+스크립트 파일들
+- `openpose/2d_estimation.sh` 작성: 오픈포즈 아웃풋 디렉토리 만들고 jsonfile 처리.
+- `hmr/3dpose_estimate.sh` 수정: openpose에서 이미지와 json파일 로드해서 처리.
+
+## 2019/05/14 화
+오픈포즈가 원하는 결과물을 생성하지 못해서 다른 오픈소스 프로젝트들을 알아보던 중, [hmr](https://github.com/akanazawa/hmr)을 사용하면 원하는 결과를 얻을 수 있을 것 같아서 이를 위한 환경설정을 진행하고 demo파일을 돌려보기로 결정했다. 
+- 새로운 ec2 인스턴스 생성: Ubuntu 16.04, 인스턴스 유형 p2.xlarge를 사용, [이 포스트](https://medium.com/@dichen_5479/setup-tensorflow-gpu-with-aws-ec2-on-ubuntu-16-04-in-10-minutes-7ee64e47a66a)를 참고해 Cuda, cudnn, tensorflow까지 설치하였다.
+- __opendr 설치시 에러 해결__: [이 글](https://github.com/mattloper/opendr/issues/30)을 참고하여 해결. 
+```
+sudo apt-get install libosmesa6-dev
+pip install opendr
+``` 
+opendr설치가 에러없이 진행됨을 확인할 수 있다.
+### `demo.py`은 GUI로 결과물을 보여준다...!  
+서버는 headless 라서 GUI를 지원하지 않는다. 결과물이 어떤 식으로 렌더 되는지 추후 알아내야 할 것 같다.   
+혹은 [aws 서버에서 GUI 프로그램을 돌리는 방법](http://www.brianlinkletter.com/how-to-run-gui-applications-xfce-on-an-amazon-aws-cloud-server-instance/)를 보고 연구해봐야 할 것이다.
+
 ## 2019/04/30 화
 AWS 상에서 DensePose Docker image 생성하고 demo image를 가지고 infer를 함.  
 아직 docker 사용법이 미숙하여 조금 오래 걸렸지만 다음 커맨드를 따라하면 된다.  
@@ -84,15 +113,4 @@ __(여기까지 과정 후에 script로 짜둘 것)__
 scp -i [pem key 경로] ubuntu@**.**.**.**:~/work/infer_out/demo_im_INDS.png ~/다운로드
 
 ```
-## 2019/05/14 화
-오픈포즈가 원하는 결과물을 생성하지 못해서 다른 오픈소스 프로젝트들을 알아보던 중, [hmr](https://github.com/akanazawa/hmr)을 사용하면 원하는 결과를 얻을 수 있을 것 같아서 이를 위한 환경설정을 진행하고 demo파일을 돌려보기로 결정했다. 
-- 새로운 ec2 인스턴스 생성: Ubuntu 16.04, 인스턴스 유형 p2.xlarge를 사용, [이 포스트](https://medium.com/@dichen_5479/setup-tensorflow-gpu-with-aws-ec2-on-ubuntu-16-04-in-10-minutes-7ee64e47a66a)를 참고해 Cuda, cudnn, tensorflow까지 설치하였다.
-- __opendr 설치시 에러 해결__: [이 글](https://github.com/mattloper/opendr/issues/30)을 참고하여 해결. 
-```
-sudo apt-get install libosmesa6-dev
-pip install opendr
-``` 
-opendr설치가 에러없이 진행됨을 확인할 수 있다.
-### `demo.py`은 GUI로 결과물을 보여준다...!  
-서버는 headless 라서 GUI를 지원하지 않는다. 결과물이 어떤 식으로 렌더 되는지 추후 알아내야 할 것 같다.   
-혹은 [aws 서버에서 GUI 프로그램을 돌리는 방법](http://www.brianlinkletter.com/how-to-run-gui-applications-xfce-on-an-amazon-aws-cloud-server-instance/)를 보고 연구해봐야 할 것이다.
+
