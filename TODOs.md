@@ -1,7 +1,9 @@
 ## TODOs
 - _tkinter, python-tk 패키지 설치
-- aws 서버 gui로 접근.
+- aws 서버 gui로 접근. (보류)
 - openpose 사용해 multi-person detection 하기  
+  - multi-person 시나리오 작성
+- bvh 뽑기
 
 ## Issue Solved
 __2019.04.30__  
