@@ -1,11 +1,16 @@
 ## TODOs
-- _tkinter, python-tk 패키지 설치
-- aws 서버 gui로 접근. (보류)
+- ~~aws 서버 gui로 접근. (보류)~~
+- run hmmr
+  - ~~make new instance~~
+  - install AlphaPose
+  - install Neural Mesh Render
+  - test with our video
+
+## Issue Solved
+__2019.07.25__
 - openpose 사용해 multi-person detection 하기  
   - multi-person 시나리오 작성
 - bvh 뽑기
-
-## Issue Solved
 __2019.04.30__  
 - ~~infer_simple.py 시 발생 에러~~ : [PyYAML 버전 호환 문제](https://github.com/facebookresearch/DensePose/issues/216)로, `requirements.txt`를 수정해보았으나 빌드된 도커 파일에서 그대로였다.. 결국 컨테이너 안에서 언인스톨 하고 `pip install PyYAML==3.12`로 버젼을 맞춰줌.  
 - ~~ffmpeg~~ : `Dockerfile`을 수정하여 ffmpeg가 설치되어 있는 이미지를 빌드하였다.   
