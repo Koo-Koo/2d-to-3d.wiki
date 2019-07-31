@@ -1,4 +1,10 @@
 # 개발 일지
+## 2019/07/31 수
+[human_dynamics](https://github.com/akanazawa/human_dynamics)프로젝트 데모를 실행하기 위해 새로운 인스턴스 생성 후 셋팅 완료.  
+인스턴스 볼륨이 부족하여 다음 [포스트](http://devstory.ibksplatform.com/2017/10/aws-ec2-instance-ebs.html)를 참고하여 볼륨을 50G로 증가시켜줌.  
+hmr와 마찬가지로 tkinker 모듈이 에러를 발생시키므로 렌더링을 하지 않는 코드로 수정해줘야 함.  
+
+
 ## 2019/06/26 수
 hmr을 활용하여 google colab에서 동영상을 bvh 로 전환하는 [프로젝트](https://github.com/Dene33/video_to_bvh)를 참고.
 openpose에서 keypoints(*.json)을 받아와 hmr의 `src/util/openpose.py`를 사용, bounding box를 계산하여 estimation을 진행.
