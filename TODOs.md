@@ -1,12 +1,15 @@
 ## TODOs
-- ~~aws 서버 gui로 접근. (보류)~~
+- compare the model's footage with the location of foot by __image warping(synthetic rotation)__
 - run hmmr
   - install Neural Mesh Render
   - try demo videos
   - test with our video
-- edit jupyter kernel settings
 
 ## Issue Solved
+__2019.08.30__  
+- edit jupyter kernel settings
+- json 읽어올 때 사람 확정해주기 
+
 __2019.07.30__
 - install hmmr
 - install AlphaPose  
