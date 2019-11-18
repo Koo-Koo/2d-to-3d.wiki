@@ -1,11 +1,10 @@
 ## TODOs
-- compare the model's footage with the location of foot by __image warping(synthetic rotation)__
-- run hmmr
-  - install Neural Mesh Render
-  - try demo videos
-  - test with our video
+- Upload `video_to_images.sh` and `2D_estimation.py` file on a separate repository
 
 ## Issue Solved
+__2019.09.21__
+- compare the model's footage with the location of foot by __image warping(synthetic rotation)__
+
 __2019.08.30__  
 - edit jupyter kernel settings
 - json 읽어올 때 사람 확정해주기 
